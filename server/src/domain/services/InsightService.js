@@ -9,6 +9,8 @@ const {
   withConfidence,
 } = require("../confidence");
 
+const HistoricalAnalyticsService = require("./HistoricalAnalyticsService");
+
 class InsightService {
   async getInsights(source = "remoteok") {
     try {
@@ -41,6 +43,11 @@ class InsightService {
         todaySnapshot.jobs.map((job) => job.company)
       );
 
+      const historicalResult =
+        await HistoricalAnalyticsService.getHistoricalAnalytics(
+          source
+        );
+
       return {
         success: true,
         source,
@@ -70,23 +77,26 @@ class InsightService {
         },
 
         recentSnapshots: [
-  {
-    date: todaySnapshot.date,
-    jobCount: todaySnapshot.jobCount,
-  },
-  {
-    date: yesterdaySnapshot.date,
-    jobCount: yesterdaySnapshot.jobCount,
-  },
-],
+          {
+            date: todaySnapshot.date,
+            jobCount: todaySnapshot.jobCount,
+          },
+          {
+            date: yesterdaySnapshot.date,
+            jobCount: yesterdaySnapshot.jobCount,
+          },
+        ],
 
-chartData: snapshots
-  .slice()
-  .reverse()
-  .map((snapshot) => ({
-    date: snapshot.date,
-    jobCount: snapshot.jobCount,
-  })),
+        chartData: snapshots
+          .slice()
+          .reverse()
+          .map((snapshot) => ({
+            date: snapshot.date,
+            jobCount: snapshot.jobCount,
+          })),
+
+        historicalAnalytics:
+          historicalResult.historicalAnalytics,
       };
     } catch (error) {
       console.error("Insight Service Error:", error);

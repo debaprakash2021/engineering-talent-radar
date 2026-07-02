@@ -5,7 +5,15 @@ class InsightController {
     try {
       const source = req.query.source || "remoteok";
 
-      const insights = await InsightService.getInsights(source);
+      const range =
+        req.query.range !== undefined
+          ? Number(req.query.range)
+          : null;
+
+      const insights = await InsightService.getInsights(
+        source,
+        range
+      );
 
       return res.status(200).json(insights);
     } catch (error) {
