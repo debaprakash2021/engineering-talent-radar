@@ -67,6 +67,21 @@ class SnapshotRepository {
       })
       .toArray();
   }
+    async getHistoricalSnapshots(source, limit = null) {
+    const collection = this.getCollection();
+
+    let query = collection
+      .find({ source })
+      .sort({
+        createdAt: -1,
+      });
+
+    if (limit !== null) {
+      query = query.limit(limit);
+    }
+
+    return await query.toArray();
+  }
 
   async getSnapshotByDate(source, date) {
     const collection = this.getCollection();
