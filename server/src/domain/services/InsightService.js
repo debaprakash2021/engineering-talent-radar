@@ -37,6 +37,10 @@ class InsightService {
         yesterdaySnapshot.jobCount
       );
 
+      const uniqueCompanies = new Set(
+        todaySnapshot.jobs.map((job) => job.company)
+      );
+
       return {
         success: true,
         source,
@@ -44,6 +48,13 @@ class InsightService {
         snapshotsCompared: {
           today: todaySnapshot.date,
           yesterday: yesterdaySnapshot.date,
+        },
+
+        stats: {
+          totalJobs: todaySnapshot.jobCount,
+          totalCompanies: uniqueCompanies.size,
+          postingChurn: postingChurnRate,
+          hiringVelocity: hiringVelocityIndex,
         },
 
         insights: {
@@ -57,6 +68,25 @@ class InsightService {
             todaySnapshot.jobCount
           ),
         },
+
+        recentSnapshots: [
+  {
+    date: todaySnapshot.date,
+    jobCount: todaySnapshot.jobCount,
+  },
+  {
+    date: yesterdaySnapshot.date,
+    jobCount: yesterdaySnapshot.jobCount,
+  },
+],
+
+chartData: snapshots
+  .slice()
+  .reverse()
+  .map((snapshot) => ({
+    date: snapshot.date,
+    jobCount: snapshot.jobCount,
+  })),
       };
     } catch (error) {
       console.error("Insight Service Error:", error);
