@@ -5,14 +5,17 @@ const {
   velocityIndex,
 } = require("../insights");
 
+const {
+  withConfidence,
+} = require("../confidence");
+
 class InsightService {
   async getInsights(source = "remoteok") {
     try {
-      const snapshots =
-        await SnapshotRepository.getLatestSnapshots(
-          source,
-          2
-        );
+      const snapshots = await SnapshotRepository.getLatestSnapshots(
+        source,
+        2
+      );
 
       if (snapshots.length < 2) {
         return {
@@ -44,8 +47,15 @@ class InsightService {
         },
 
         insights: {
-          postingChurnRate,
-          hiringVelocityIndex,
+          postingChurnRate: withConfidence(
+            postingChurnRate,
+            yesterdaySnapshot.jobCount
+          ),
+
+          hiringVelocityIndex: withConfidence(
+            hiringVelocityIndex,
+            todaySnapshot.jobCount
+          ),
         },
       };
     } catch (error) {
