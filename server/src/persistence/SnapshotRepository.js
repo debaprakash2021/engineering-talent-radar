@@ -45,12 +45,26 @@ class SnapshotRepository {
     );
   }
 
+  async getLatestSnapshots(source, limit = 2) {
+    const collection = this.getCollection();
+
+    return await collection
+      .find({ source })
+      .sort({
+        createdAt: -1,
+      })
+      .limit(limit)
+      .toArray();
+  }
+
   async getSnapshotsBySource(source) {
     const collection = this.getCollection();
 
     return await collection
       .find({ source })
-      .sort({ createdAt: -1 })
+      .sort({
+        createdAt: -1,
+      })
       .toArray();
   }
 

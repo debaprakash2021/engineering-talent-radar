@@ -1,0 +1,59 @@
+const SnapshotRepository = require("../../persistence/SnapshotRepository");
+
+const {
+  churnRate,
+  velocityIndex,
+} = require("../insights");
+
+class InsightService {
+  async getInsights(source = "remoteok") {
+    try {
+      const snapshots =
+        await SnapshotRepository.getLatestSnapshots(
+          source,
+          2
+        );
+
+      if (snapshots.length < 2) {
+        return {
+          success: false,
+          message:
+            "At least two snapshots are required to generate insights.",
+        };
+      }
+
+      const [todaySnapshot, yesterdaySnapshot] = snapshots;
+
+      const postingChurnRate = churnRate(
+        yesterdaySnapshot,
+        todaySnapshot
+      );
+
+      const hiringVelocityIndex = velocityIndex(
+        todaySnapshot.jobCount,
+        yesterdaySnapshot.jobCount
+      );
+
+      return {
+        success: true,
+        source,
+
+        snapshotsCompared: {
+          today: todaySnapshot.date,
+          yesterday: yesterdaySnapshot.date,
+        },
+
+        insights: {
+          postingChurnRate,
+          hiringVelocityIndex,
+        },
+      };
+    } catch (error) {
+      console.error("Insight Service Error:", error);
+
+      throw new Error(error.message);
+    }
+  }
+}
+
+module.exports = new InsightService();

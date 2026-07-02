@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 
 const jobRoutes = require("./api/routes/job.routes");
+const insightRoutes = require("./routes/insight.routes");
 
 const app = express();
 
@@ -31,6 +32,7 @@ app.get("/api/health", (req, res) => {
 ------------------------------ */
 
 app.use("/api/jobs", jobRoutes);
+app.use("/api/v1/insights", insightRoutes);
 
 /* -----------------------------
    404 Handler
