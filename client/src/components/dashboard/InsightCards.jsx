@@ -7,7 +7,28 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 
-function InsightCards() {
+function InsightCards({ insights }) {
+  if (!insights) {
+    return (
+      <Card className="h-full">
+        <CardHeader>
+          <CardTitle>Hiring Insights</CardTitle>
+        </CardHeader>
+
+        <CardContent>
+          <p className="text-sm text-slate-500">
+            No insight data available.
+          </p>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  const {
+    postingChurnRate,
+    hiringVelocityIndex,
+  } = insights;
+
   return (
     <Card className="h-full">
       <CardHeader>
@@ -19,48 +40,49 @@ function InsightCards() {
         <div className="flex items-start justify-between">
           <div>
             <h3 className="font-semibold text-slate-900">
-              Hiring Momentum
+              Posting Churn Rate
             </h3>
 
             <p className="mt-1 text-sm text-slate-500">
-              Engineering hiring activity continues to grow compared to the previous snapshot.
-            </p>
-          </div>
-
-          <Badge className="bg-green-600">
-            High
-          </Badge>
-        </div>
-
-        <div className="flex items-start justify-between">
-          <div>
-            <h3 className="font-semibold text-slate-900">
-              Churn Stability
-            </h3>
-
-            <p className="mt-1 text-sm text-slate-500">
-              Job removals remain within a healthy range.
-            </p>
-          </div>
-
-          <Badge variant="secondary">
-            Medium
-          </Badge>
-        </div>
-
-        <div className="flex items-start justify-between">
-          <div>
-            <h3 className="font-semibold text-slate-900">
-              Market Signal
-            </h3>
-
-            <p className="mt-1 text-sm text-slate-500">
-              Engineering demand appears stable across tracked companies.
+              {(postingChurnRate.value * 100).toFixed(2)}% of tracked jobs changed compared to the previous snapshot.
             </p>
           </div>
 
           <Badge>
-            Active
+            {postingChurnRate.confidence}
+          </Badge>
+        </div>
+
+        <div className="flex items-start justify-between">
+          <div>
+            <h3 className="font-semibold text-slate-900">
+              Hiring Velocity Index
+            </h3>
+
+            <p className="mt-1 text-sm text-slate-500">
+              Current hiring velocity score:{" "}
+              {hiringVelocityIndex.value.toFixed(2)}
+            </p>
+          </div>
+
+          <Badge>
+            {hiringVelocityIndex.confidence}
+          </Badge>
+        </div>
+
+        <div className="flex items-start justify-between">
+          <div>
+            <h3 className="font-semibold text-slate-900">
+              Sample Size
+            </h3>
+
+            <p className="mt-1 text-sm text-slate-500">
+              Based on {postingChurnRate.sampleSize} normalized job postings.
+            </p>
+          </div>
+
+          <Badge variant="secondary">
+            Verified
           </Badge>
         </div>
 
@@ -69,4 +91,4 @@ function InsightCards() {
   );
 }
 
-export default InsightCards;    
+export default InsightCards;

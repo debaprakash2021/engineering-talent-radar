@@ -1,4 +1,4 @@
-function Header() {
+function Header({ onRefresh }) {
   return (
     <header className="flex h-20 items-center justify-between border-b border-slate-200 bg-white px-8">
       <div>
@@ -22,7 +22,10 @@ function Header() {
           </p>
         </div>
 
-        <button className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800">
+        <button
+          onClick={onRefresh}
+          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800"
+        >
           Refresh
         </button>
       </div>
