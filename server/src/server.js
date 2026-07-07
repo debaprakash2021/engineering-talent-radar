@@ -1,31 +1,34 @@
 require("dotenv").config();
 
 const app = require("./app");
+
+const env = require("./config/env");
+
 const { connectDatabase } = require("./config/database");
 
 const JobScheduler = require("./scheduler");
-
-const PORT = process.env.PORT || 5000;
 
 async function startServer() {
   try {
     // Connect Database
     await connectDatabase();
 
-    // Start Scheduler
+    // Start Background Scheduler
     JobScheduler.start();
 
-    // Start API Server
-    app.listen(PORT, () => {
+    // Start Express Server
+    app.listen(env.port, () => {
       console.log(`
 ========================================
 🚀 Engineering Talent Radar API Started
-🌐 http://localhost:${PORT}
+🌍 Environment : ${env.nodeEnv}
+🌐 URL         : http://localhost:${env.port}
 ========================================
 `);
     });
   } catch (error) {
-    console.error("Failed to start server:", error);
+    console.error("❌ Failed to start server");
+    console.error(error);
 
     process.exit(1);
   }

@@ -1,5 +1,7 @@
 const cron = require("node-cron");
 
+const env = require("../config/env");
+
 const JobIngestionService = require("../ingestion/services/JobIngestionService");
 
 class JobScheduler {
@@ -8,15 +10,15 @@ class JobScheduler {
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 🕒 Engineering Talent Radar Scheduler
 ✅ Scheduler Started
-📅 Schedule: Every day at 12:00 AM
+📅 Cron Schedule : ${env.cronSchedule}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 `);
 
-       
-
-    cron.schedule("0 0 * * *", async () => {
+    cron.schedule(env.cronSchedule, async () => {
       console.log("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-      console.log(`[Scheduler] Triggered at ${new Date().toLocaleString()}`);
+      console.log(
+        `[Scheduler] Triggered at ${new Date().toLocaleString()}`
+      );
 
       try {
         const result =
@@ -52,7 +54,9 @@ class JobScheduler {
           );
         }
 
-        console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+        console.log(
+          "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+        );
       } catch (error) {
         console.error(
           "[Scheduler] Scheduled ingestion failed:"
@@ -60,7 +64,9 @@ class JobScheduler {
 
         console.error(error.message);
 
-        console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+        console.log(
+          "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+        );
       }
     });
   }

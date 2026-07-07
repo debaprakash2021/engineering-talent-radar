@@ -1,12 +1,8 @@
 const { MongoClient } = require("mongodb");
 
-const uri = process.env.MONGODB_URI;
+const env = require("./env");
 
-if (!uri) {
-  throw new Error("MONGODB_URI is not defined in environment variables.");
-}
-
-const client = new MongoClient(uri);
+const client = new MongoClient(env.mongoUri);
 
 let database = null;
 
@@ -14,12 +10,13 @@ async function connectDatabase() {
   try {
     await client.connect();
 
-    database = client.db(process.env.DB_NAME);
+    database = client.db(env.databaseName);
 
     console.log("✅ Connected to MongoDB");
   } catch (error) {
     console.error("❌ MongoDB Connection Failed");
     console.error(error);
+
     process.exit(1);
   }
 }
