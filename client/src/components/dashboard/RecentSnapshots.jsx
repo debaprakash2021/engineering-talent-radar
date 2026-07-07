@@ -5,8 +5,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-function RecentSnapshots({ snapshots }) {
-  if (!snapshots || snapshots.length === 0) {
+function RecentSnapshots({ snapshots = [] }) {
+  if (snapshots.length === 0) {
     return (
       <Card>
         <CardHeader>
@@ -30,29 +30,37 @@ function RecentSnapshots({ snapshots }) {
 
       <CardContent>
         <div className="space-y-4">
-          {snapshots.map((snapshot) => (
+          {snapshots.map((snapshot, index) => (
             <div
               key={snapshot.date}
-              className="flex items-center justify-between rounded-lg border p-4"
+              className="flex items-center justify-between rounded-lg border border-slate-200 p-4 transition hover:bg-slate-50"
             >
               <div>
-                <p className="font-medium">
-                  {snapshot.date}
+                <p className="font-semibold text-slate-900">
+                  {new Date(snapshot.date).toLocaleDateString("en-IN", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  })}
                 </p>
 
-                <p className="text-sm text-slate-500">
-                  {snapshot.jobCount} Jobs
+                <p className="mt-1 text-sm text-slate-500">
+                  {snapshot.jobCount} Engineering Jobs
                 </p>
               </div>
 
               <div className="text-right">
-                <p className="font-semibold">
-                  Snapshot
-                </p>
+                {index === 0 && (
+                  <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
+                    Latest
+                  </span>
+                )}
 
-                <p className="text-sm text-slate-500">
-                  Recorded
-                </p>
+                {index !== 0 && (
+                  <span className="text-sm text-slate-400">
+                    Historical
+                  </span>
+                )}
               </div>
             </div>
           ))}

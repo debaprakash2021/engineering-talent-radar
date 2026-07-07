@@ -62,7 +62,10 @@ function Dashboard() {
             <ChartsSection chartData={data?.chartData} />
           </div>
 
-          <InsightCards insights={data?.insights} />
+          <InsightCards
+          insights={data?.insights}
+          historicalAnalytics={data?.historicalAnalytics}
+          />
         </div>
 
         {/* Recent Snapshots */}
