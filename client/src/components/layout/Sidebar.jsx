@@ -5,11 +5,36 @@ import {
   FaCog,
 } from "react-icons/fa";
 
+import { NavLink } from "react-router-dom";
+
+const navigationItems = [
+  {
+    name: "Dashboard",
+    path: "/",
+    icon: <FaChartLine />,
+  },
+  {
+    name: "Insights",
+    path: "/insights",
+    icon: <FaLightbulb />,
+  },
+  {
+    name: "Snapshots",
+    path: "/snapshots",
+    icon: <FaDatabase />,
+  },
+  {
+    name: "Settings",
+    path: "/settings",
+    icon: <FaCog />,
+  },
+];
+
 function Sidebar() {
   return (
-    <aside className="w-64 bg-slate-950 text-white flex flex-col">
+    <aside className="flex w-64 flex-col bg-slate-950 text-white">
       <div className="border-b border-slate-800 p-6">
-        <h2 className="text-xl font-bold">
+        <h2 className="text-3xl font-bold leading-tight">
           Engineering Talent Radar
         </h2>
 
@@ -18,26 +43,25 @@ function Sidebar() {
         </p>
       </div>
 
-      <nav className="flex-1 p-4 space-y-2">
-        <button className="flex w-full items-center gap-3 rounded-lg bg-slate-800 px-4 py-3 text-left transition hover:bg-slate-700">
-          <FaChartLine />
-          Dashboard
-        </button>
+      <nav className="flex-1 space-y-2 p-4">
+        {navigationItems.map((item) => (
+          <NavLink
+            key={item.path}
+            to={item.path}
+            end={item.path === "/"}
+            className={({ isActive }) =>
+              `flex items-center gap-3 rounded-lg px-4 py-3 font-medium transition ${
+                isActive
+                  ? "bg-slate-800 text-white"
+                  : "text-slate-300 hover:bg-slate-800 hover:text-white"
+              }`
+            }
+          >
+            <span className="text-lg">{item.icon}</span>
 
-        <button className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left transition hover:bg-slate-800">
-          <FaLightbulb />
-          Insights
-        </button>
-
-        <button className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left transition hover:bg-slate-800">
-          <FaDatabase />
-          Snapshots
-        </button>
-
-        <button className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left transition hover:bg-slate-800">
-          <FaCog />
-          Settings
-        </button>
+            <span>{item.name}</span>
+          </NavLink>
+        ))}
       </nav>
     </aside>
   );
