@@ -1,13 +1,42 @@
+import { useLocation } from "react-router-dom";
+
+const pageConfig = {
+  "/": {
+    title: "Dashboard",
+    subtitle: "Engineering Hiring Intelligence Platform",
+  },
+
+  "/insights": {
+    title: "Hiring Insights",
+    subtitle: "Hiring Analytics Workspace",
+  },
+
+  "/snapshots": {
+    title: "Historical Snapshots",
+    subtitle: "Immutable Snapshot History",
+  },
+
+  "/settings": {
+    title: "Settings",
+    subtitle: "Application Configuration",
+  },
+};
+
 function Header({ onRefresh }) {
+  const { pathname } = useLocation();
+
+  const currentPage =
+    pageConfig[pathname] ?? pageConfig["/"];
+
   return (
     <header className="flex h-20 items-center justify-between border-b border-slate-200 bg-white px-8">
       <div>
         <p className="text-sm font-medium text-slate-500">
-          Engineering Hiring Intelligence Platform
+          {currentPage.subtitle}
         </p>
 
         <h1 className="mt-1 text-3xl font-bold text-slate-900">
-          Dashboard
+          {currentPage.title}
         </h1>
       </div>
 

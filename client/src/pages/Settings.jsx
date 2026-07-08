@@ -1,16 +1,20 @@
-import MainLayout from "../components/layout/MainLayout";
+import MainLayout from "@/components/layout/MainLayout";
+import SectionHeader from "@/components/common/SectionHeader";
+import EmptyState from "@/components/common/EmptyState";
 
 function Settings() {
   return (
     <MainLayout>
-      <div className="space-y-4">
-        <h1 className="text-4xl font-bold text-slate-900">
-          Settings
-        </h1>
+      <div className="space-y-8">
+        <SectionHeader
+          title="Settings"
+          description="Manage application preferences and data source configuration."
+        />
 
-        <p className="text-slate-600">
-          Configure application preferences and data sources.
-        </p>
+        <EmptyState
+          title="Settings Coming Soon"
+          description="Configuration options will be implemented in a later phase."
+        />
       </div>
     </MainLayout>
   );

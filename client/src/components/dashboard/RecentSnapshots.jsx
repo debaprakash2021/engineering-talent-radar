@@ -5,8 +5,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
+import EmptyState from "../common/EmptyState";
+import StatusBadge from "../common/StatusBadge";
+
 function RecentSnapshots({ snapshots = [] }) {
-  if (snapshots.length === 0) {
+  if (!snapshots.length) {
     return (
       <Card>
         <CardHeader>
@@ -14,9 +17,10 @@ function RecentSnapshots({ snapshots = [] }) {
         </CardHeader>
 
         <CardContent>
-          <p className="text-sm text-slate-500">
-            No snapshot history available.
-          </p>
+          <EmptyState
+            title="No Snapshots"
+            description="Historical snapshots will appear after data ingestion."
+          />
         </CardContent>
       </Card>
     );
@@ -49,19 +53,17 @@ function RecentSnapshots({ snapshots = [] }) {
                 </p>
               </div>
 
-              <div className="text-right">
-                {index === 0 && (
-                  <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
-                    Latest
-                  </span>
-                )}
-
-                {index !== 0 && (
-                  <span className="text-sm text-slate-400">
-                    Historical
-                  </span>
-                )}
-              </div>
+              {index === 0 ? (
+                <StatusBadge
+                  label="Latest"
+                  variant="success"
+                />
+              ) : (
+                <StatusBadge
+                  label="Historical"
+                  variant="neutral"
+                />
+              )}
             </div>
           ))}
         </div>
