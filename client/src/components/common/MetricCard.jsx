@@ -6,13 +6,14 @@ function MetricCard({
   description,
   icon,
   footer,
+  className = "",
 }) {
   return (
-    <Card className="transition-shadow duration-300 hover:shadow-lg">
+    <Card
+      className={`transition-shadow duration-300 hover:shadow-lg ${className}`}
+    >
       <CardContent className="p-6">
-
         <div className="flex items-start justify-between">
-
           <div>
             <p className="text-sm font-medium text-slate-500">
               {title}
@@ -34,7 +35,6 @@ function MetricCard({
               {icon}
             </div>
           )}
-
         </div>
 
         {footer && (
@@ -42,7 +42,6 @@ function MetricCard({
             {footer}
           </div>
         )}
-
       </CardContent>
     </Card>
   );

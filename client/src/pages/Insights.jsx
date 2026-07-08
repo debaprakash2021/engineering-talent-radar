@@ -1,57 +1,89 @@
 import MainLayout from "@/components/layout/MainLayout";
+import Loading from "@/components/ui/Loading";
+import ErrorState from "@/components/ui/ErrorState";
+
 import SectionHeader from "@/components/common/SectionHeader";
+
 import AnalyticsOverview from "@/components/insights/AnalyticsOverview";
 import MetricsGrid from "@/components/insights/MetricsGrid";
 import HistoricalTrendChart from "@/components/insights/HistoricalTrendChart";
 import TrendSummary from "@/components/insights/TrendSummary";
 
+import { useInsights } from "@/hooks/useInsights";
+
 function Insights() {
-  const historicalAnalytics = {
-    growthRate: 12.84,
-    hiringMomentum: 1.42,
-    movingAverage: 1265,
-    hiringTrend: "Increasing",
-  };
+  const {
+    data,
+    isLoading,
+    error,
+    refetch,
+  } = useInsights();
 
-  const insights = {
-    postingChurnRate: {
-      value: 0.182,
-      sampleSize: 100,
-      confidence: "High",
-    },
-    hiringVelocityIndex: {
-      value: 1.38,
-      confidence: "High",
-    },
-  };
+  if (isLoading) {
+    return (
+      <MainLayout>
+        <Loading message="Loading hiring analytics..." />
+      </MainLayout>
+    );
+  }
 
-  const snapshots = [
-    { date: "Jul 01", jobCount: 1080 },
-    { date: "Jul 02", jobCount: 1145 },
-    { date: "Jul 03", jobCount: 1204 },
-    { date: "Jul 04", jobCount: 1260 },
-    { date: "Jul 05", jobCount: 1318 },
-    { date: "Jul 06", jobCount: 1362 },
-    { date: "Jul 07", jobCount: 1420 },
-  ];
+  if (error) {
+    return (
+      <MainLayout>
+        <ErrorState
+          title="Failed to load analytics"
+          description="Unable to retrieve hiring analytics."
+        />
+      </MainLayout>
+    );
+  }
+
+  if (!data?.success) {
+    return (
+      <MainLayout>
+        <ErrorState
+          title="No Insights Available"
+          description="At least two snapshots are required to compute hiring analytics."
+        />
+      </MainLayout>
+    );
+  }
 
   return (
-    <MainLayout>
+    <MainLayout
+      onRefresh={refetch}
+      lastUpdated={
+        data?.recentSnapshots?.length
+          ? new Date(
+              data.recentSnapshots[0].date
+            ).toLocaleDateString("en-IN", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+            })
+          : "N/A"
+      }
+    >
       <div className="space-y-8">
         <SectionHeader
-          title="Hiring Insights"
-          description="Historical analytics and current hiring intelligence derived from immutable job snapshots."
+          description="Historical analytics and market intelligence derived from immutable hiring snapshots."
         />
 
-        <AnalyticsOverview historicalAnalytics={historicalAnalytics} />
+        <AnalyticsOverview
+          historicalAnalytics={data.historicalAnalytics}
+        />
 
-        <MetricsGrid insights={insights} />
+        <MetricsGrid
+          insights={data.insights}
+        />
 
-        <HistoricalTrendChart snapshots={snapshots} />
+        <HistoricalTrendChart
+          snapshots={data.chartData}
+        />
 
         <TrendSummary
-          historicalAnalytics={historicalAnalytics}
-          insights={insights}
+          historicalAnalytics={data.historicalAnalytics}
+          insights={data.insights}
         />
       </div>
     </MainLayout>

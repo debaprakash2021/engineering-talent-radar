@@ -5,25 +5,25 @@ function SectionHeader({
 }) {
   return (
     <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-
       <div>
-        <h1 className="text-4xl font-bold tracking-tight text-slate-900">
-          {title}
-        </h1>
+        {title && (
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900">
+            {title}
+          </h1>
+        )}
 
         {description && (
-          <p className="mt-2 max-w-3xl text-slate-600">
+          <p
+            className={`max-w-3xl text-slate-600 ${
+              title ? "mt-2" : ""
+            }`}
+          >
             {description}
           </p>
         )}
       </div>
 
-      {action && (
-        <div>
-          {action}
-        </div>
-      )}
-
+      {action && <div>{action}</div>}
     </div>
   );
 }

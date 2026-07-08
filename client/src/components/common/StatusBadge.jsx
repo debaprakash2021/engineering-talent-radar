@@ -22,7 +22,9 @@ function StatusBadge({
   variant = "neutral",
 }) {
   return (
-    <Badge className={variants[variant]}>
+    <Badge
+      className={variants[variant] ?? variants.neutral}
+    >
       {label}
     </Badge>
   );

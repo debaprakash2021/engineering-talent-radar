@@ -5,7 +5,7 @@ import {
   FaFire,
 } from "react-icons/fa";
 
-import DashboardCard from "./DashboardCard";
+import MetricCard from "../common/MetricCard";
 
 function StatsCards({ stats }) {
   const totalJobs = stats?.totalJobs ?? "--";
@@ -23,28 +23,28 @@ function StatsCards({ stats }) {
 
   return (
     <section className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
-      <DashboardCard
+      <MetricCard
         title="Jobs Collected"
         value={totalJobs}
         description="Engineering jobs analysed"
         icon={<FaBriefcase />}
       />
 
-      <DashboardCard
+      <MetricCard
         title="Companies"
         value={totalCompanies}
         description="Unique hiring companies"
         icon={<FaBuilding />}
       />
 
-      <DashboardCard
+      <MetricCard
         title="Hiring Velocity"
         value={hiringVelocity}
         description="Compared to previous snapshot"
         icon={<FaChartLine />}
       />
 
-      <DashboardCard
+      <MetricCard
         title="Posting Churn"
         value={postingChurn}
         description="Jobs removed since last snapshot"

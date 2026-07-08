@@ -3,7 +3,7 @@ function CustomTooltip({
   payload,
   label,
 }) {
-  if (!active || !payload || !payload.length) {
+  if (!active || !payload?.length) {
     return null;
   }
 
@@ -13,9 +13,9 @@ function CustomTooltip({
         {label}
       </p>
 
-      <p className="mt-1 text-sm text-slate-600">
-        Jobs:{" "}
-        <span className="font-medium">
+      <p className="mt-2 text-sm text-slate-600">
+        Jobs{" "}
+        <span className="font-semibold text-slate-900">
           {payload[0].value}
         </span>
       </p>

@@ -16,6 +16,14 @@ class SnapshotRepository {
     return this.collection;
   }
 
+  buildSourceQuery(source) {
+    return this.getCollection()
+      .find({ source })
+      .sort({
+        createdAt: -1,
+      });
+  }
+
   async saveSnapshot(source, jobs) {
     const collection = this.getCollection();
 
@@ -46,35 +54,17 @@ class SnapshotRepository {
   }
 
   async getLatestSnapshots(source, limit = 2) {
-    const collection = this.getCollection();
-
-    return await collection
-      .find({ source })
-      .sort({
-        createdAt: -1,
-      })
+    return await this.buildSourceQuery(source)
       .limit(limit)
       .toArray();
   }
 
   async getSnapshotsBySource(source) {
-    const collection = this.getCollection();
-
-    return await collection
-      .find({ source })
-      .sort({
-        createdAt: -1,
-      })
-      .toArray();
+    return await this.buildSourceQuery(source).toArray();
   }
-    async getHistoricalSnapshots(source, limit = null) {
-    const collection = this.getCollection();
 
-    let query = collection
-      .find({ source })
-      .sort({
-        createdAt: -1,
-      });
+  async getHistoricalSnapshots(source, limit = null) {
+    let query = this.buildSourceQuery(source);
 
     if (limit !== null) {
       query = query.limit(limit);
@@ -84,9 +74,7 @@ class SnapshotRepository {
   }
 
   async getSnapshotByDate(source, date) {
-    const collection = this.getCollection();
-
-    return await collection.findOne({
+    return await this.getCollection().findOne({
       source,
       date,
     });

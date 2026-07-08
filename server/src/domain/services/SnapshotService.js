@@ -8,7 +8,9 @@ class SnapshotService {
 
       return {
         success: true,
+
         source,
+
         totalSnapshots: snapshots.length,
 
         snapshots: snapshots.map((snapshot) => ({
@@ -26,7 +28,9 @@ class SnapshotService {
     } catch (error) {
       console.error("Snapshot Service Error:", error);
 
-      throw new Error(error.message);
+      throw new Error(
+        `Unable to retrieve snapshots: ${error.message}`
+      );
     }
   }
 }

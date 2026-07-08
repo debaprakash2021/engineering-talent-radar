@@ -10,7 +10,10 @@ import {
 
 import CustomTooltip from "./CustomTooltip";
 
-function HiringTrendChart({ data = [] }) {
+function HiringTrendChart({
+  data = [],
+  dataKey = "jobCount",
+}) {
   return (
     <ResponsiveContainer width="100%" height={360}>
       <LineChart
@@ -43,11 +46,11 @@ function HiringTrendChart({ data = [] }) {
 
         <Line
           type="monotone"
-          dataKey="jobCount"
+          dataKey={dataKey}
           strokeWidth={3}
           dot={{ r: 4 }}
           activeDot={{ r: 7 }}
-          animationDuration={1000}
+          animationDuration={800}
         />
       </LineChart>
     </ResponsiveContainer>
